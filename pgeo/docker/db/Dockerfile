@@ -1,4 +1,4 @@
-# pgeo-db: PostgreSQL 18 + PostGIS 3.6 + libpostal (pgsql-postal extension) + pg_search.
+# pgeo-db: PostgreSQL 18 + PostGIS 3.7 + libpostal (pgsql-postal extension) + pg_search.
 #
 # - Base: official postgis/postgis image, pinned by index digest.
 # - libpostal library and pgsql-postal compiled from pinned upstream commits.
@@ -6,7 +6,7 @@
 #   already used by the Pelias stack, instead of downloading it again.
 # - ParadeDB pg_search .deb pinned by version and SHA-256 (A/B arm; CREATE EXTENSION only
 #   when that arm is enabled).
-ARG POSTGIS_IMAGE=postgis/postgis:18-3.6@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677
+ARG POSTGIS_IMAGE=postgis/postgis:18-3.7@sha256:5444531ee802df86c55f9c9b36f95b1c56b99768278c48105e9e927fe8359a7a
 ARG MODEL_IMAGE=pelias/libpostal-service:master-2026-07-08-61c5d6e058f021c42b33781f0b5fd566fdec954d
 
 FROM ${MODEL_IMAGE} AS model

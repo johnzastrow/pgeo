@@ -11,7 +11,7 @@ Status: **built 2026-09-25, published 2026-11-01** as `ghcr.io/johnzastrow/pgeo-
   PostgreSQL does the enrichment, indexes and an atomic schema swap. 13 minutes, 5.5 GB peak.
 - The result ships as a `pg_dump` of the `pgeo` schema (`scripts/pgeo_dump.sh`, 117 MB), which
   the Ansible `pgeo_runtime` role restores on the VM. The VM never builds from raw data.
-- Serving is two pinned images, `postgis/postgis:18-3.6` and `postgrest/postgrest:v16.3`, with
+- Serving is two pinned images, `postgis/postgis:18-3.7` and `postgrest/postgrest:v16.8`, with
   nginx at the edge. Runtime floor 0.25 vCPU / 1.4 GB (report Section 3.12).
 
 Everything below is packaging and a transport around those pieces; no new engine code.
@@ -33,7 +33,7 @@ Everything below is packaging and a transport around those pieces; no new engine
 
 ### 1. `pgeo-build` - the pre-processor (workstation)
 
-Contents: PostgreSQL 18 + PostGIS 3.6 (the same `postgis/postgis:18-3.6` base), the `pgeo`
+Contents: PostgreSQL 18 + PostGIS 3.7 (the same `postgis/postgis:18-3.7` base), the `pgeo`
 Python package with DuckDB and GDAL, `pgeo/sql/*`, and the fetch, dump and push scripts.
 About 1.2 GB. Needs Docker and about 6 GB of memory while building.
 
@@ -60,8 +60,8 @@ A published `compose.yml` that pins three services:
 
 | Service | Image | Role |
 |---|---|---|
-| `db` | `postgis/postgis:18-3.6@sha256:...` | the database; `/srv/pgeo/pg` volume |
-| `api` | `postgrest/postgrest:v16.3@sha256:...` | the pure-SQL front end, bound to loopback |
+| `db` | `postgis/postgis:18-3.7@sha256:...` | the database; `/srv/pgeo/pg` volume |
+| `api` | `postgrest/postgrest:v16.8@sha256:...` | the pure-SQL front end, bound to loopback |
 | `edge` | `nginx` with the project's config | path allowlist, rate limits, security headers, the demo page, `/v1/*` -> `/rpc/v1_*` |
 
 plus, **optionally**, `build` = the `pgeo-build` image with a profile (`--profile build`), so a

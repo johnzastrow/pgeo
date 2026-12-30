@@ -66,8 +66,8 @@ pgeo_home: /opt/pgeo
 pgeo_data_dir: /srv/pgeo
 # Same digests as the workstation build (pgeo/docker/db/Dockerfile, pgeo/compose.yml); the
 # official image is enough: the rule parser needs only core + contrib extensions.
-pgeo_db_image: "postgis/postgis:18-3.6@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677"
-pgeo_rest_image: "postgrest/postgrest:v16.3@sha256:ec0e25a4e24b0a3bc5e4f011369bfc736bd1b19f513bd01079b86329a7636962"
+pgeo_db_image: "postgis/postgis:18-3.7@sha256:5444531ee802df86c55f9c9b36f95b1c56b99768278c48105e9e927fe8359a7a"
+pgeo_rest_image: "postgrest/postgrest:v16.8@sha256:ffef8afee67c1496cf617f21720073295ea5cf8809e8b9b9c1adbb58853f68fe"
 # Server profile "large" (pgeo/tuning/profiles/large.toml): 4 vCPU, shared with Pelias.
 pgeo_profile_name: large
 pgeo_pg: { shared_buffers: 512MB, effective_cache_size: 1536MB, work_mem: 16MB }

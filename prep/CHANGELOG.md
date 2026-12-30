@@ -7,6 +7,11 @@ Data preparation tools for the Pelias Maine build. Format:
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-30
+
+### Changed
+- Dependencies: duckdb 1.5.6; ruff 0.17.6 for development.
+
 ## [0.2.1] - 2026-11-01
 
 ### Fixed

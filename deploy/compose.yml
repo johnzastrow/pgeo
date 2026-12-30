@@ -19,7 +19,7 @@ services:
     # The same base pgeo-build uses, so a dump from one restores into the other by construction.
     # The query side needs core and contrib extensions only - libpostal is an optional arm that
     # lives in the larger pgeo-db image, and carrying its 1.9 GB of models here would be waste.
-    image: postgis/postgis:18-3.6@sha256:4a43e3c3e5d55b9208240fc71db543b79c638766280c625a425bd0a2390989c4
+    image: postgis/postgis:18-3.7@sha256:5444531ee802df86c55f9c9b36f95b1c56b99768278c48105e9e927fe8359a7a
     container_name: ${PGEO_STACK:-pgeo}_db
     restart: unless-stopped
     environment:
@@ -49,7 +49,7 @@ services:
       retries: 30
 
   rest:
-    image: postgrest/postgrest:v16.5@sha256:1347d7552b88f17832912c06afbf7c43209af6eeeb60834b04aae12c9bd9d5cc
+    image: postgrest/postgrest:v16.8@sha256:ffef8afee67c1496cf617f21720073295ea5cf8809e8b9b9c1adbb58853f68fe
     container_name: ${PGEO_STACK:-pgeo}_rest
     restart: unless-stopped
     depends_on:
@@ -71,7 +71,7 @@ services:
     # No published port either: the edge is the only way in.
 
   edge:
-    image: nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+    image: nginx:1.31-alpine@sha256:785835ea65db4bba6f021acc0f3be91b0fef76a53fe41f8588c6698d2aed0606
     container_name: ${PGEO_STACK:-pgeo}_edge
     restart: unless-stopped
     depends_on: [rest]
