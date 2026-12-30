@@ -8,8 +8,8 @@ privately with the owner.
 
 | Item | State |
 |---|---|
-| Latest release | **v0.28.0** (pgeo 0.23.0, pelias-prep 0.2.1), 2026-11-11 |
-| `main` | 0.28.1 (pgeo 0.23.1, pelias-prep 0.2.2): dependency updates from #49. Not tagged, so not released |
+| Latest release | **v0.28.1** (pgeo 0.23.1, pelias-prep 0.2.2), 2026-12-30 |
+| `main` | v0.28.1 plus this file |
 | Images | `ghcr.io/johnzastrow/pgeo-build`, `pgeo-api`, `pgeo-db`, public, linux/amd64, with SBOMs and provenance attestations; built by the release workflow |
 | CI | `.github/workflows/ci.yml`: ruff, unit tests, pip-audit, npm audit, gitleaks. Green on `main` |
 | Release automation | `.github/workflows/release.yml` on any `vX.Y.Z` tag: images, bundle asset, GitHub release |
@@ -44,23 +44,21 @@ privately with the owner.
    are addresses whose points moved in current OpenAddresses data, and the Biddeford OpenAddresses
    source has no current run. Re-derive `tests/accuracy/cases.json` from current data
    (`tests/accuracy/build_cases.py`) before comparing again.
-2. **0.28.1 is not released.** Push the `v0.28.1`, `pgeo-v0.23.1` and `prep-v0.2.2` tags to publish it.
-   The updated release workflow has not run yet.
-3. **Dependencies held back:** DuckDB 2.0 (major; DuckDB does all the data loading, and the prep tests
+2. **Dependencies held back:** DuckDB 2.0 (major; DuckDB does all the data loading, and the prep tests
    failed on it) and Slidev 53.7 (needs an extra package to build the deck). Remove the Pillow
    exception from `ci.yml` when a fixed release exists.
-4. **Untested by any automated test:** the SQL changes and the Ansible changes from the security
+3. **Untested by any automated test:** the SQL changes and the Ansible changes from the security
    review run only in deployment. The bundle, swap, role script, nginx template and container
    hardening were exercised on the 2026-11-01 deployment; the Ansible roles were not.
-5. **The serving bundle has no API keys.** Per-client rate limits only. This matters again if it is
+4. **The serving bundle has no API keys.** Per-client rate limits only. This matters again if it is
    redeployed.
-6. `report/tests`: 19 tests fail: the line counts and versions stated in the report no longer match
+5. `report/tests`: 19 tests fail: the line counts and versions stated in the report no longer match
    the files. The report describes what was measured; CI does not run these tests.
 
 ## How to pick up
 
 - Build and test: Docker on the Linux build box. `docker run --rm -v ./data:/data -e PGEO_BUILD=me
-  ghcr.io/johnzastrow/pgeo-build:0.23.0 build`, then `dump`. Serve with the release bundle and
+  ghcr.io/johnzastrow/pgeo-build:0.23.1 build`, then `dump`. Serve with the release bundle and
   `pgeo_swap.sh`, then `tests/compat/compat_test.py --sql <base>` and
   `tests/accuracy/run_accuracy.py --engine pgeo --base <base> --rps 8` (stay under the edge's
   10 r/s limit).
