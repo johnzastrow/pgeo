@@ -1,6 +1,6 @@
 # Handoff
 
-Where the work stands, for the next session. Updated 2026-11-01. Real hostnames, addresses and
+Where the work stands, for the next session. Updated 2026-12-30. Real hostnames, addresses and
 credentials are deliberately not here (this repository is public); the deployment record is kept
 privately with the owner.
 
@@ -8,16 +8,24 @@ privately with the owner.
 
 | Item | State |
 |---|---|
-| Latest release | **v0.23.1** (pgeo 0.20.1, pelias-prep 0.2.1), tagged on `12a6794` |
-| `main` | `5fcff41` plus this file. Unreleased: the bundle edge logs path only (CHANGELOG `[Unreleased]`) |
-| Images | `ghcr.io/johnzastrow/pgeo-build`, `pgeo-api`, `pgeo-db` at `0.20.1` and `latest`, public, linux/amd64, with SBOMs and provenance attestations |
+| Latest release | **v0.28.0** (pgeo 0.23.0, pelias-prep 0.2.1), 2026-11-11 |
+| `main` | 0.28.1 (pgeo 0.23.1, pelias-prep 0.2.2): dependency updates from #49. Not tagged, so not released |
+| Images | `ghcr.io/johnzastrow/pgeo-build`, `pgeo-api`, `pgeo-db`, public, linux/amd64, with SBOMs and provenance attestations; built by the release workflow |
 | CI | `.github/workflows/ci.yml`: ruff, unit tests, pip-audit, npm audit, gitleaks. Green on `main` |
 | Release automation | `.github/workflows/release.yml` on any `vX.Y.Z` tag: images, bundle asset, GitHub release |
-| Security alerts | Dependabot: 0 open (2 image-size alerts dismissed as tolerable). CodeQL: 0 open |
+| Security alerts | Dependabot: 1 open (Pillow, `report` only, no fixed release; excepted in `ci.yml`). CodeQL: 0 open |
 | Branch protection | `main`: no force-push or deletion; the 4 CI jobs are required for pull requests; admins bypass |
-| Deployment | One public deployment of the serving bundle (Maine), running bundle 0.23.1 with the path-only log fix applied by hand |
+| Deployment | None. The public deployment was retired on 2026-12-01 |
+| Dependency updates | Dependabot on GitHub only; Renovate is off (`renovate.json`) |
 
-## Done this session (2026-11-01)
+## Done on 2026-12-30
+
+- #49 gathered the open Dependabot and Renovate pull requests, which are all closed. All three
+  images build. A Maine and New Hampshire database made with the new `pgeo-build` was served by the
+  updated bundle, and the pgeo tests passed against it (294 passed, 1 skipped; accuracy 93.7%).
+  `pgeo-db` was built but not used to serve.
+
+## Done on 2026-11-01
 
 - `docs/STACK_COMPARISON.md`: pgeo, Pelias, Photon and Nominatim compared on requirements and stack;
   section 9 covers how small the stack can be (four shapes, Caddy instead of nginx). The README has
@@ -36,21 +44,23 @@ privately with the owner.
    are addresses whose points moved in current OpenAddresses data, and the Biddeford OpenAddresses
    source has no current run. Re-derive `tests/accuracy/cases.json` from current data
    (`tests/accuracy/build_cases.py`) before comparing again.
-2. **Release the path-only log fix** (`5fcff41`) as 0.23.2.
-3. **Dependabot pull requests still open, deliberately:** #1 nginx 1.31, #5 Python 3.15, #7/#8
-   uv 0.13, #10/#11 DuckDB 2.0 (major; DuckDB does all the data loading). Each needs a real build
-   and test run, which needs Docker (not on the Windows workstation; the Linux build box has it).
+2. **0.28.1 is not released.** Push the `v0.28.1`, `pgeo-v0.23.1` and `prep-v0.2.2` tags to publish it.
+   The updated release workflow has not run yet.
+3. **Dependencies held back:** DuckDB 2.0 (major; DuckDB does all the data loading, and the prep tests
+   failed on it) and Slidev 53.7 (needs an extra package to build the deck). Remove the Pillow
+   exception from `ci.yml` when a fixed release exists.
 4. **Untested by any automated test:** the SQL changes and the Ansible changes from the security
    review run only in deployment. The bundle, swap, role script, nginx template and container
    hardening were exercised on the 2026-11-01 deployment; the Ansible roles were not.
-5. **The public deployment has no API keys** (the bundle has none). Per-client rate limits only.
-6. `report/tests`: 12 line-count tests fail, before and after this session's changes (stated
-   counts in the report no longer match the files).
+5. **The serving bundle has no API keys.** Per-client rate limits only. This matters again if it is
+   redeployed.
+6. `report/tests`: 19 tests fail: the line counts and versions stated in the report no longer match
+   the files. The report describes what was measured; CI does not run these tests.
 
 ## How to pick up
 
 - Build and test: Docker on the Linux build box. `docker run --rm -v ./data:/data -e PGEO_BUILD=me
-  ghcr.io/johnzastrow/pgeo-build:0.20.1 build`, then `dump`. Serve with the release bundle and
+  ghcr.io/johnzastrow/pgeo-build:0.23.0 build`, then `dump`. Serve with the release bundle and
   `pgeo_swap.sh`, then `tests/compat/compat_test.py --sql <base>` and
   `tests/accuracy/run_accuracy.py --engine pgeo --base <base> --rps 8` (stay under the edge's
   10 r/s limit).
