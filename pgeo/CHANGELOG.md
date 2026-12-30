@@ -10,6 +10,12 @@ docs/PGEO_TUNING.md.
 
 ## [Unreleased]
 
+## [0.23.1] - 2026-12-30
+
+### Changed
+- Dependencies: duckdb 1.5.6, fastapi 0.165.1, uvicorn 0.55.0, pydantic 2.14.4, httpx 0.29.0; ruff
+  0.17.6 for development. Images: PostGIS 18-3.7, uv 0.14.0, current python:3.13-slim-trixie.
+
 ## [0.23.0] - 2026-11-10
 
 ### Added

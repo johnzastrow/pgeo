@@ -1,6 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "local>jcz/renovate-config"
-  ]
+  "description": "Off here: Dependabot on GitHub proposes the updates (.github/dependabot.yml).",
+  "enabled": false
 }

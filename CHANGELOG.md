@@ -23,6 +23,29 @@ commits where each milestone was complete.
 
 ## [Unreleased]
 
+## [0.28.1] - 2026-12-30
+
+Dependency updates, gathered from the open Dependabot and Renovate pull requests.
+
+### Security
+- Slides: vite, dompurify, domutils, es-toolkit, hono, @hono/node-server, postcss-selector-parser and
+  semver updated past their published advisories. The accepted `image-size` finding (via pptxgenjs,
+  PPTX export only) remains.
+- CI accepts one advisory for the report: Pillow GHSA-rr9w-vmjp-9cg9, a crash in ImageMath with no fixed
+  release. Pillow arrives through matplotlib and the report never uses ImageMath. Remove the exception
+  in `.github/workflows/ci.yml` when a fixed Pillow is released.
+
+### Changed
+- Images: PostGIS 18-3.7 (serving bundle, `pgeo-build`, `pgeo-db` and the Ansible variable together,
+  because a dump must restore onto the base that made it), PostgREST v16.8, nginx 1.31.
+- numpy 2.6.0 (report); setup-uv, setup-node and docker/login-action pins (CI).
+- Slides: @slidev/cli 53.1, held below 53.7, which needs an extra package to build this deck.
+- Renovate is off for this repository; Dependabot on GitHub proposes updates.
+
+### Not taken
+- DuckDB 2.0: a major version, and DuckDB does all the data loading. Its pull request failed the prep
+  tests.
+
 ## [0.28.0] - 2026-11-10
 
 ### Added

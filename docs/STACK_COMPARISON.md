@@ -80,7 +80,7 @@ difference is that Nominatim runs its search in Python, while pgeo's search runs
 | Other storage | - | SQLite 3.11+ (placeholder, interpolation) | - | - |
 | Address parser model | None by default; libpostal (about 1.9 GB) is optional | libpostal, about 2 GB of RAM and about 4 GB of disk to download | None | None (ICU tokenizer) |
 | HTTP edge | nginx (or any reverse proxy); PostgREST v16.3 | Any reverse proxy | Built-in HTTP server on port 2322 | uvicorn/gunicorn behind a reverse proxy |
-| Container images | `postgis/postgis:18-3.6`, `postgrest/postgrest:v16.3`, `nginx` (all stock) | `pelias/*` images plus `pelias/elasticsearch` | Not official; usually run as a JAR | `mediagis/nominatim` (community) |
+| Container images | `postgis/postgis:18-3.7`, `postgrest/postgrest:v16.8`, `nginx` (all stock) | `pelias/*` images plus `pelias/elasticsearch` | Not official; usually run as a JAR | `mediagis/nominatim` (community) |
 | Host OS | Any OS with Docker. Deployment roles target Debian 13 | Linux or macOS. "Not well tested on Windows" | Any OS with Java 21 | Linux. The install docs target Ubuntu and Debian |
 
 What pgeo leaves out matters as much as what it includes. It needs no search engine, no JVM, no

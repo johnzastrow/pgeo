@@ -2,15 +2,15 @@
 # geocoder database, dumps it, and pushes the dump to a host running the serving bundle.
 #
 # It carries its own PostgreSQL so a workstation needs nothing but Docker. The base is the same
-# postgis/postgis:18-3.6 the serving bundle uses, which is what makes the dump restorable there:
+# postgis/postgis:18-3.7 the serving bundle uses, which is what makes the dump restorable there:
 # pg_restore accepts the same major or older, and sharing the base settles that by construction.
 #
 # Only core and contrib extensions are needed to build (postgis, pg_trgm, unaccent,
 # fuzzystrmatch). libpostal and pg_search are optional arms of the *query* side and live in
 # pgeo-db, so this image does not carry libpostal's 1.9 GB of model data.
-ARG POSTGIS_IMAGE=postgis/postgis:18-3.6@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677
+ARG POSTGIS_IMAGE=postgis/postgis:18-3.7@sha256:5444531ee802df86c55f9c9b36f95b1c56b99768278c48105e9e927fe8359a7a
 
-FROM ghcr.io/astral-sh/uv:0.9.17@sha256:5cb6b54d2bc3fe2eb9a8483db958a0b9eebf9edff68adedb369df8e7b98711a2 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 FROM ${POSTGIS_IMAGE}
 COPY --from=uv /uv /usr/local/bin/uv
